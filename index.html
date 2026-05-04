@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Brand Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --linen: #F6ECE3;
+    --petal: #FFDADA;
+    --plum: #3B0510;
+    --plum-mid: #6B1530;
+    --plum-light: #A0415A;
+    --gray: #9E8A8E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--plum);
+    overflow-x: hidden;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    background: var(--plum);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #6B1530 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--plum-light);
+    margin-bottom: 28px;
+    position: relative;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 14vw, 140px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    position: relative;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--petal);
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,246,240,0.65);
+    margin-top: 24px;
+    position: relative;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    margin-top: 64px;
+    position: relative;
+    animation: fadeUp 1s 0.35s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--plum-light);
+    margin-bottom: 6px;
+  }
+
+  .hero-meta-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--cream);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(250,246,240,0.4);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    animation: fadeUp 1.2s 0.6s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(250,246,240,0.4), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollAnim {
+    0%, 100% { transform: scaleY(1); opacity: 0.4; }
+    50% { transform: scaleY(0.5); opacity: 0.1; }
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--plum-light);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--plum-light);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--plum-light);
+  }
+
+  .section-body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #5a3a42;
+    max-width: 640px;
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--linen), transparent);
+  }
+
+  /* ---- OVERVIEW CARDS ---- */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+    background: var(--linen);
+    border: 1px solid var(--linen);
+  }
+
+  .overview-card {
+    background: var(--cream);
+    padding: 36px 28px;
+    transition: background 0.3s;
+  }
+
+  .overview-card:hover { background: var(--linen); }
+
+  .overview-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .overview-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .overview-card-text {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--plum-mid);
+  }
+
+  /* ---- BRAND IDENTITY ---- */
+  .identity-section {
+    background: var(--plum);
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .identity-section::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(160,65,90,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .identity-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .identity-section .section-label { color: var(--petal); opacity: 0.7; }
+  .identity-section .section-label::after { background: var(--petal); }
+  .identity-section .section-title { color: var(--cream); }
+
+  /* Color swatches */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .swatch {
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .swatch-color {
+    height: 120px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .swatch-info {
+    padding: 14px 0 0;
+  }
+
+  .swatch-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+
+  .swatch-role {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(250,246,240,0.45);
+    margin-bottom: 4px;
+  }
+
+  .swatch-hex {
+    font-size: 12px;
+    color: rgba(250,246,240,0.55);
+    font-family: 'DM Sans', monospace;
+  }
+
+  /* Typography showcase */
+  .type-showcase {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(250,246,240,0.1);
+  }
+
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(250,246,240,0.07);
+  }
+
+  .type-label-col {
+    width: 140px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(250,246,240,0.35);
+    flex-shrink: 0;
+  }
+
+  .type-sample-serif {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+  }
+
+  .type-sample-sans {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cream);
+  }
+
+  /* ---- PRODUCTS ---- */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+    background: var(--linen);
+  }
+
+  .product-card {
+    background: var(--cream);
+    padding: 48px 32px;
+    text-align: center;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .product-card:hover {
+    background: var(--linen);
+  }
+
+  .product-emoji {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .product-price {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--plum-light);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .product-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--plum-mid);
+  }
+
+  .product-shades {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .shade-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(59,5,16,0.15);
+  }
+
+  /* ---- INSTAGRAM SECTION ---- */
+  .instagram-section {
+    background: var(--linen);
+    padding: 100px 24px;
+  }
+
+  .instagram-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .insta-strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+    background: rgba(59,5,16,0.08);
+  }
+
+  .insta-strategy-card {
+    background: var(--linen);
+    padding: 28px 24px;
+    border-left: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .insta-strategy-card:hover {
+    border-left-color: var(--plum-light);
+    background: var(--cream);
+  }
+
+  .insta-type {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--plum-light);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .insta-post-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* Instagram mockup preview */
+  .phone-preview {
+    max-width: 390px;
+    margin: 64px auto 0;
+    background: white;
+    border-radius: 32px;
+    box-shadow: 0 40px 120px rgba(59,5,16,0.18), 0 8px 32px rgba(59,5,16,0.08);
+    overflow: hidden;
+    border: 1px solid rgba(59,5,16,0.06);
+  }
+
+  .phone-header {
+    background: var(--cream);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--linen);
+  }
+
+  .phone-handle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--plum);
+  }
+
+  .phone-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #ddd;
+  }
+
+  .phone-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    gap: 4px;
+    position: relative;
+  }
+
+  .phone-cell-label {
+    font-size: 7px;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 0 4px;
+    line-height: 1.3;
+  }
+
+  .pc1 { background: var(--petal); color: var(--plum); }
+  .pc2 { background: var(--linen); color: var(--plum); }
+  .pc3 { background: #EDE0D4; color: var(--plum); }
+  .pc4 { background: #E8D5C8; color: var(--plum); }
+  .pc5 { background: var(--cream); color: var(--plum); }
+  .pc6 { background: var(--petal); color: var(--plum); opacity: 0.85; }
+  .pc7 { background: #F0E0E0; color: var(--plum); }
+  .pc8 { background: var(--plum); color: var(--cream); }
+  .pc9 { background: var(--linen); color: var(--plum); }
+
+  /* ---- HASHTAG SECTION ---- */
+  .hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .hashtag {
+    font-size: 12px;
+    padding: 6px 16px;
+    border: 1px solid var(--plum-light);
+    color: var(--plum-mid);
+    border-radius: 0;
+    letter-spacing: 0.04em;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .hashtag:hover {
+    background: var(--plum);
+    color: var(--cream);
+    border-color: var(--plum);
+  }
+
+  /* ---- BRAND STANDARDS ---- */
+  .standards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+    background: var(--linen);
+  }
+
+  .standards-col {
+    background: var(--cream);
+    padding: 40px 36px;
+  }
+
+  .standards-col.dont { background: #FFF5F5; }
+
+  .standards-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .standards-col-title.do { color: #3B6E3B; }
+  .standards-col-title.dont { color: #8B2020; }
+
+  .standards-list {
+    list-style: none;
+  }
+
+  .standards-list li {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--plum-mid);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(59,5,16,0.06);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .standards-list li::before {
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .standards-col:not(.dont) .standards-list li::before { content: '✓'; color: #3B6E3B; }
+  .standards-col.dont .standards-list li::before { content: '✗'; color: #8B2020; }
+
+  /* ---- OUTCOME ---- */
+  .outcome-section {
+    background: var(--plum);
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .outcome-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .outcome-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.35;
+    margin: 32px 0;
+  }
+
+  .outcome-quote em {
+    color: var(--petal);
+    font-style: normal;
+  }
+
+  .outcome-metrics {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 64px;
+    flex-wrap: wrap;
+  }
+
+  .metric {
+    text-align: center;
+  }
+
+  .metric-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--petal);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(250,246,240,0.5);
+    margin-top: 10px;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--plum);
+    border-top: 1px solid rgba(250,246,240,0.08);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    color: rgba(250,246,240,0.35);
+    letter-spacing: 0.1em;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 700px) {
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: 1fr; }
+    .insta-strategy-grid { grid-template-columns: 1fr 1fr; }
+    .standards-grid { grid-template-columns: 1fr; }
+    .outcome-metrics { gap: 32px; }
+    .hero-meta { gap: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .insta-strategy-grid { grid-template-columns: 1fr; }
+    .overview-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-eyebrow">Brand Design Case Study · 2025</div>
+  <h1 class="hero-title">Lumi<em>è</em>re</h1>
+  <p class="hero-tagline">Beauty without limits. For every woman, every story.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Industry</div>
+      <div class="hero-meta-value">D2C Cosmetics</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Market</div>
+      <div class="hero-meta-value">India · Global</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Deliverables</div>
+      <div class="hero-meta-value">Brand · Social · Products</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Type</div>
+      <div class="hero-meta-value">Concept Brand</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section>
+  <div class="section-label reveal">Overview</div>
+  <h2 class="section-title reveal">The <em>Brief</em></h2>
+  <p class="section-body reveal">
+    Lumière is a self-initiated D2C cosmetics brand concept built to challenge the Indian beauty market's 
+    lack of true inclusivity. The brief was simple but ambitious: create a premium luxury cosmetics brand 
+    that genuinely celebrates every woman — not as an afterthought, but as the entire point. From brand 
+    identity to social strategy, every decision was made through one lens: does this feel like Lumière?
+  </p>
+
+  <div class="overview-grid">
+    <div class="overview-card reveal">
+      <div class="overview-icon">🎯</div>
+      <div class="overview-card-title">The Problem</div>
+      <div class="overview-card-text">Luxury beauty in India was trapped between inaccessible Western brands and local options that didn't feel premium. South Asian skin tones were underserved, and inclusivity was a checkbox, not a commitment.</div>
+    </div>
+    <div class="overview-card reveal">
+      <div class="overview-icon">💡</div>
+      <div class="overview-card-title">The Solution</div>
+      <div class="overview-card-text">Build a brand that leads with inclusivity as a luxury, not a compromise. Premium quality at Indian price points. 20+ shades for real skin tones. 100% cruelty-free, with full ingredient transparency.</div>
+    </div>
+    <div class="overview-card reveal">
+      <div class="overview-icon">✨</div>
+      <div class="overview-card-title">The Approach</div>
+      <div class="overview-card-text">Every touchpoint was designed to whisper quiet luxury — from the Cotton Cream packaging base to the Midnight Plum anchor typography. Refined, intentional, effortless.</div>
+    </div>
+    <div class="overview-card reveal">
+      <div class="overview-icon">📦</div>
+      <div class="overview-card-title">Deliverables</div>
+      <div class="overview-card-text">Full brand guidelines, 3 hero product lines, a 9-post Instagram content strategy with captions, pitch deck, and a complete visual identity system.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BRAND IDENTITY (dark section) -->
+<div class="identity-section">
+  <div class="identity-inner">
+    <div class="section-label reveal">Visual Identity</div>
+    <h2 class="section-title reveal">Colour <em>&amp; Typography</em></h2>
+
+    <div class="swatches">
+      <div class="swatch reveal">
+        <div class="swatch-color" style="background:#FAF6F0;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Cotton Cream</div>
+          <div class="swatch-role">Background</div>
+          <div class="swatch-hex">#FAF6F0</div>
+        </div>
+      </div>
+      <div class="swatch reveal">
+        <div class="swatch-color" style="background:#F6ECE3;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Bare Linen</div>
+          <div class="swatch-role">Surface</div>
+          <div class="swatch-hex">#F6ECE3</div>
+        </div>
+      </div>
+      <div class="swatch reveal">
+        <div class="swatch-color" style="background:#FFDADA;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Petal Pink</div>
+          <div class="swatch-role">Accent</div>
+          <div class="swatch-hex">#FFDADA</div>
+        </div>
+      </div>
+      <div class="swatch reveal">
+        <div class="swatch-color" style="background:#3B0510;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Midnight Plum</div>
+          <div class="swatch-role">Primary</div>
+          <div class="swatch-hex">#3B0510</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-showcase reveal">
+      <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(250,246,240,0.4);margin-bottom:24px;">Typography System</div>
+      <div class="type-row">
+        <div class="type-label-col">Display</div>
+        <div class="type-sample-serif" style="font-size:48px;font-weight:300;font-style:italic;">Lumière</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label-col">Heading 1</div>
+        <div class="type-sample-serif" style="font-size:30px;font-weight:500;">Beauty Without Limits</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label-col">Heading 2</div>
+        <div class="type-sample-serif" style="font-size:22px;font-weight:400;">Glass Lip Gloss · Skin Veil Foundation</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label-col">Body</div>
+        <div class="type-sample-sans" style="font-size:15px;font-weight:300;color:rgba(250,246,240,0.75);">Premium inclusive cosmetics that celebrate every woman, regardless of age, skin tone, or background.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label-col">Label</div>
+        <div class="type-sample-sans" style="font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:rgba(250,246,240,0.5);">Cruelty-Free · 20+ Shades · Transparent</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section>
+  <div class="section-label reveal">Product Line</div>
+  <h2 class="section-title reveal">Three <em>Hero Products</em></h2>
+  <p class="section-body reveal">Each product was designed to do more than perform — to communicate Lumière's values in every formula and finish. Accessible price points with no compromise on quality.</p>
+
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <span class="product-emoji">💋</span>
+      <div class="product-name">Glass Lip Gloss</div>
+      <div class="product-price">₹1,199 · 10 Shades</div>
+      <div class="product-desc">High-shine, non-sticky gloss in shades from sheer milky nudes to deep cherry. Plumping and moisturising formula that works with your skin's natural tone.</div>
+      <div class="product-shades">
+        <div class="shade-dot" style="background:#F5D4C8;"></div>
+        <div class="shade-dot" style="background:#E8B4A0;"></div>
+        <div class="shade-dot" style="background:#D4907A;"></div>
+        <div class="shade-dot" style="background:#C07060;"></div>
+        <div class="shade-dot" style="background:#9B4055;"></div>
+        <div class="shade-dot" style="background:#6B1530;"></div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <span class="product-emoji">✨</span>
+      <div class="product-name">Skin Veil Foundation</div>
+      <div class="product-price">₹1,599 · 20 Shades</div>
+      <div class="product-desc">Breathable, skin-first formula across 20 shades specifically developed for Indian and global skin tones. Buildable, natural coverage that looks like skin.</div>
+      <div class="product-shades">
+        <div class="shade-dot" style="background:#FDDBB0;"></div>
+        <div class="shade-dot" style="background:#EEC48A;"></div>
+        <div class="shade-dot" style="background:#D4A574;"></div>
+        <div class="shade-dot" style="background:#B8845C;"></div>
+        <div class="shade-dot" style="background:#8B6040;"></div>
+        <div class="shade-dot" style="background:#5C3A20;"></div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <span class="product-emoji">🌸</span>
+      <div class="product-name">Dew Blush</div>
+      <div class="product-price">₹1,399 · 6 Shades</div>
+      <div class="product-desc">Creamy blush and highlight in one versatile stick. Blendable glow for cheeks, eyes, and inner corners. Six universally flattering shades. Zero glitter.</div>
+      <div class="product-shades">
+        <div class="shade-dot" style="background:#FFDADA;"></div>
+        <div class="shade-dot" style="background:#FFB8B8;"></div>
+        <div class="shade-dot" style="background:#E8A090;"></div>
+        <div class="shade-dot" style="background:#D48070;"></div>
+        <div class="shade-dot" style="background:#C06858;"></div>
+        <div class="shade-dot" style="background:#A05040;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INSTAGRAM STRATEGY -->
+<div class="instagram-section">
+  <div class="instagram-inner">
+    <div class="section-label reveal">Social Strategy</div>
+    <h2 class="section-title reveal">Instagram <em>Content Grid</em></h2>
+    <p class="section-body reveal">A 9-post launch grid was planned to establish Lumière's Instagram presence — balancing product photography, lifestyle imagery, educational content, and community storytelling. Each post was accompanied by a caption and hashtag strategy built for reach and resonance.</p>
+
+    <div class="insta-strategy-grid">
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Product</div>
+        <div class="insta-post-title">Glass Lip Gloss Flatlay — all 10 shades on linen</div>
+      </div>
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Lifestyle</div>
+        <div class="insta-post-title">Golden hour morning routine — soft glam</div>
+      </div>
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Educational</div>
+        <div class="insta-post-title">Dew Blush 3 ways — cheeks, eyes, inner corner</div>
+      </div>
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Product</div>
+        <div class="insta-post-title">Skin Veil Foundation — shade match on 4 tones</div>
+      </div>
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Brand Story</div>
+        <div class="insta-post-title">Why we built Lumière — founder note</div>
+      </div>
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Community</div>
+        <div class="insta-post-title">Real women wearing Lumière — reshare collage</div>
+      </div>
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Educational</div>
+        <div class="insta-post-title">Gloss vs Matte — when to wear what</div>
+      </div>
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Lifestyle</div>
+        <div class="insta-post-title">Night out look ft. deep cherry gloss</div>
+      </div>
+      <div class="insta-strategy-card reveal">
+        <div class="insta-type">Product</div>
+        <div class="insta-post-title">Dew Blush texture close-up — the glow</div>
+      </div>
+    </div>
+
+    <!-- Phone mockup preview -->
+    <div class="phone-preview reveal">
+      <div class="phone-header">
+        <span style="font-size:12px;color:#888;">◀</span>
+        <span class="phone-handle">@lumierebeauty</span>
+        <span style="font-size:16px;">···</span>
+      </div>
+      <div class="phone-grid">
+        <div class="phone-cell pc1"><div>💋</div><div class="phone-cell-label">Lip Gloss Flatlay</div></div>
+        <div class="phone-cell pc2"><div>🌅</div><div class="phone-cell-label">Morning Routine</div></div>
+        <div class="phone-cell pc3"><div>🖌️</div><div class="phone-cell-label">Dew Blush 3 Ways</div></div>
+        <div class="phone-cell pc4"><div>✨</div><div class="phone-cell-label">Foundation Shades</div></div>
+        <div class="phone-cell pc5"><div>🤍</div><div class="phone-cell-label">Our Story</div></div>
+        <div class="phone-cell pc6"><div>📸</div><div class="phone-cell-label">Community</div></div>
+        <div class="phone-cell pc7"><div>🎬</div><div class="phone-cell-label">Gloss vs Matte</div></div>
+        <div class="phone-cell pc8"><div>🌙</div><div class="phone-cell-label" style="color:var(--petal);">Night Out Look</div></div>
+        <div class="phone-cell pc9"><div>🌸</div><div class="phone-cell-label">Dew Blush Glow</div></div>
+      </div>
+    </div>
+
+    <div class="hashtags reveal" style="margin-top:48px;">
+      <span class="hashtag">#LumièreBeauty</span>
+      <span class="hashtag">#GlowWithLumiere</span>
+      <span class="hashtag">#InclusiveBeauty</span>
+      <span class="hashtag">#DesiBeauty</span>
+      <span class="hashtag">#SkincareForAll</span>
+      <span class="hashtag">#LumièreGlow</span>
+      <span class="hashtag">#SouthAsianBeauty</span>
+      <span class="hashtag">#CrueltyFreeBeauty</span>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND STANDARDS -->
+<section>
+  <div class="section-label reveal">Brand Standards</div>
+  <h2 class="section-title reveal">Do's &amp; <em>Don'ts</em></h2>
+  <p class="section-body reveal">Clear guidelines ensure the brand stays consistent across every touchpoint — from packaging to digital to print. "Every design decision should ask: does this feel like Lumière?"</p>
+
+  <div class="standards-grid">
+    <div class="standards-col reveal">
+      <div class="standards-col-title do">✓ Do</div>
+      <ul class="standards-list">
+        <li>Use the logo only in Midnight Plum or Cotton Cream</li>
+        <li>Maintain clear space around the logo at all times</li>
+        <li>Use Cormorant Garamond for all brand typography</li>
+        <li>Stick to the 4 brand colours across all touchpoints</li>
+        <li>Use high-resolution assets for print and packaging</li>
+        <li>Always pair the logo with the tagline on hero materials</li>
+      </ul>
+    </div>
+    <div class="standards-col dont reveal">
+      <div class="standards-col-title dont">✗ Don't</div>
+      <ul class="standards-list">
+        <li>Stretch or distort the logo in any direction</li>
+        <li>Use the logo on busy or clashing backgrounds</li>
+        <li>Change the font — ever. No Arial, no Calibri</li>
+        <li>Add drop shadows or effects to the logo</li>
+        <li>Use off-brand colours (purple, blue, green, etc.)</li>
+        <li>Place the logo too close to page edges</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<div class="outcome-section">
+  <div class="outcome-inner">
+    <div class="section-label reveal" style="color:var(--petal);opacity:0.7;justify-content:center;">Result</div>
+    <div class="outcome-quote reveal">
+      "A brand that doesn't just look like <em>luxury</em> — it feels like it was made <em>for you</em>."
+    </div>
+    <p style="font-size:15px;line-height:1.8;color:rgba(250,246,240,0.6);max-width:580px;margin:0 auto;" class="reveal">
+      Lumière demonstrates that inclusivity and premium positioning are not opposites — they are the future of beauty. Every element of this brand was built to prove that point, from the 20-shade foundation range to the Cormorant Garamond logotype.
+    </p>
+
+    <div class="outcome-metrics">
+      <div class="metric reveal">
+        <div class="metric-num">20+</div>
+        <div class="metric-label">Foundation Shades</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-num">3</div>
+        <div class="metric-label">Hero Products</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-num">9</div>
+        <div class="metric-label">Launch Posts Planned</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-num">₹0</div>
+        <div class="metric-label">Harmful Ingredients</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Lumière</div>
+  <div class="footer-sub">Brand Design Case Study · Self-Initiated Concept · 2025</div>
+  <div style="margin-top:20px;font-size:11px;color:rgba(250,246,240,0.2);letter-spacing:0.08em;">Inclusive · Refined · Effortless · Intentional</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
